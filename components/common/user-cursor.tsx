@@ -9,9 +9,35 @@ type UserCursorProps = {
   pressScale?: number
 }
 
+/** Rendered only alongside a visible arrow; see UserCursor. */
+const HIDE_NATIVE_CURSOR =
+  "*, *::before, *::after { cursor: none !important; }"
+
+/**
+ * Places where the page cannot hide the native cursor: the scrollbar,
+ * embedded frames, and custom elements whose shadow DOM sets its own
+ * (the Vercel toolbar, the Next.js dev button).
+ */
+function isOutOfReach(event: MouseEvent) {
+  const root = document.documentElement
+  if (event.clientX >= root.clientWidth || event.clientY >= root.clientHeight) {
+    return true
+  }
+  const { target } = event
+  return (
+    target instanceof Element &&
+    (target.tagName === "IFRAME" || target.tagName.includes("-"))
+  )
+}
+
 /**
  * Replaces the native pointer with an arrow on a spring, stiff enough to
  * feel attached to the hand while still smoothing its path.
+ *
+ * Exactly one cursor shows at a time: the native one is hidden only while
+ * the arrow is visible. The rule that hides it is rendered with the arrow
+ * rather than toggled by a class on <html>, because React owns that
+ * className and can drop the class, which left both cursors showing.
  *
  * Coarse pointers get nothing - a touch device has no cursor to replace.
  */
@@ -59,31 +85,31 @@ export function UserCursor({
   useEffect(() => {
     if (isCoarsePointer) return
 
-    document.documentElement.classList.add("custom-cursor")
-
     const onMouseMove = (event: MouseEvent) => {
       pointerX.set(event.clientX)
       pointerY.set(event.clientY)
-      setIsVisible(true)
+      setIsVisible(!isOutOfReach(event))
+    }
+    // A frame swallows mousemove, so entering one is caught here instead.
+    const onMouseOver = (event: MouseEvent) => {
+      if (isOutOfReach(event)) setIsVisible(false)
     }
 
     const onMouseDown = () => setIsPressed(true)
     const onMouseUp = () => setIsPressed(false)
-    const onEnter = () => setIsVisible(true)
     const onLeave = () => setIsVisible(false)
 
     window.addEventListener("mousemove", onMouseMove)
+    window.addEventListener("mouseover", onMouseOver)
     window.addEventListener("mousedown", onMouseDown)
     window.addEventListener("mouseup", onMouseUp)
-    document.addEventListener("mouseenter", onEnter)
     document.addEventListener("mouseleave", onLeave)
 
     return () => {
-      document.documentElement.classList.remove("custom-cursor")
       window.removeEventListener("mousemove", onMouseMove)
+      window.removeEventListener("mouseover", onMouseOver)
       window.removeEventListener("mousedown", onMouseDown)
       window.removeEventListener("mouseup", onMouseUp)
-      document.removeEventListener("mouseenter", onEnter)
       document.removeEventListener("mouseleave", onLeave)
       setIsPressed(false)
     }
@@ -101,6 +127,7 @@ export function UserCursor({
         zIndex: 10000,
       }}
     >
+      {isVisible && <style>{HIDE_NATIVE_CURSOR}</style>}
       <motion.div
         style={{
           position: "absolute",
@@ -111,9 +138,9 @@ export function UserCursor({
           scale: scaleSpring,
           width: size,
           height: size,
+          // No fade: it would overlap with the native cursor.
           opacity: isVisible ? 1 : 0,
           transformOrigin: "0% 0%",
-          transition: "opacity 140ms ease",
           willChange: "transform, opacity",
           pointerEvents: "none",
         }}

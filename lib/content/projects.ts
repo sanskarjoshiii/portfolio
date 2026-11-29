@@ -99,9 +99,8 @@ export const projects: Project[] = [
     description:
       "Pick a hand-illustrated destination cover, upload photos, design every page with collages, frames and stickers, flip through a live 3D preview and order the printed book.",
     image: "/projects/book-diaries.webp",
-    // The repo keeps its original name.
-    links: { github: "https://github.com/sanskarjoshiii/ctrl-p" },
+    links: { website: "https://book-dairies.vercel.app/" },
     technologies: ["React", "TypeScript", "Vite", "Express.js"],
-    status: "building",
+    status: "live",
   },
 ]
