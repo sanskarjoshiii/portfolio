@@ -49,12 +49,12 @@ Environment variables (see `.env.local`):
 | `SMTP_PASS` | **Required for the contact form.** Google app password for the profile's Gmail account |
 | `SMTP_HOST` `SMTP_PORT` `SMTP_USER` `SMTP_FROM` | Optional: send through a different mail account |
 | `CONTACT_TO` | Where contact messages are delivered (defaults to the profile email) |
-| `GITHUB_TOKEN` | GitHub contributions graph (`read:user` scope) |
-| `GITHUB_USERNAME` | Overrides the GitHub account for the graph (defaults to `profile.handle`) |
+| `GITHUB_TOKEN` | Optional: official GitHub API (`read:user` scope) instead of the public profile |
+| `GITHUB_USERNAME` `LEETCODE_USERNAME` | Override the accounts shown (both default to `profile.handle`) |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL; falls back to Vercel's production URL, then localhost |
 
-The Activity section removes itself if the GitHub feed is unavailable, so the
-token is optional.
+The Activity section shows public GitHub and LeetCode data and needs no setup.
+A feed that is unavailable is hidden, and the section goes if both are.
 
 ## Keyboard
 

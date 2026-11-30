@@ -1,30 +1,24 @@
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 
-import { Eyebrow } from "@/components/layout/section-heading"
 import { HatchRule } from "@/components/layout/rules"
 
 /**
- * The masthead every sub-page opens with: a large muted eyebrow naming
- * the section, the page title, then a utility row carrying the way back
- * and whatever control the page needs.
+ * The row every sub-page opens with: the way back, and whatever control
+ * the page needs. The title is not drawn - the navbar already marks the
+ * current page - but stays in the markup for search and screen readers.
  */
 export function PageHeader({
-  eyebrow,
   title,
   action,
 }: {
-  eyebrow: string
   title: string
   action?: React.ReactNode
 }) {
   return (
     <>
       {/* No rule on top: the navbar already draws that line. */}
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <h1 className="screen-line-bottom relative px-4 py-1.5 text-xl font-semibold tracking-tight text-balance sm:text-2xl">
-        {title}
-      </h1>
+      <h1 className="sr-only">{title}</h1>
       <div className="flex items-center justify-between gap-3 p-2">
         <Link
           href="/"

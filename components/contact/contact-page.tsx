@@ -52,8 +52,7 @@ export function ContactPage() {
   return (
     <main>
       <PageHeader
-        eyebrow="Contact"
-        title="Let's talk about what you're building"
+        title="Contact"
         action={
           <span className="border-border bg-muted/30 text-muted-foreground rounded-full border px-3 py-1 text-xs font-medium sm:text-sm">
             Open to work

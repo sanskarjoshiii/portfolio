@@ -33,6 +33,8 @@ export type Activity = {
 type Week = Array<Activity | undefined>;
 
 export type Labels = {
+  /** Accessible name of the calendar. */
+  calendar?: string;
   months?: string[];
   weekdays?: string[];
   totalCount?: string;
@@ -75,6 +77,7 @@ const LEVEL_FILL = [
 ].join(" ");
 
 const DEFAULT_LABELS: Labels = {
+  calendar: "Contribution graph",
   months: DEFAULT_MONTH_LABELS,
   weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
   totalCount: "{{count}} contributions in {{year}}",
@@ -388,12 +391,13 @@ export const ContributionGraphCalendar = ({
       {...props}
     >
       <svg
+        aria-label={labels.calendar}
         className="block overflow-visible"
         height={height}
+        role="img"
         viewBox={`0 0 ${width} ${height}`}
         width={width}
       >
-        <title>Contribution Graph</title>
         {!hideMonthLabels && (
           <g className="fill-current">
             {monthLabels.map(({ label, weekIndex }) => (
@@ -496,7 +500,7 @@ export const ContributionGraphLegend = ({
           <Fragment key={level}>{children({ level })}</Fragment>
         ) : (
           <svg height={blockSize} key={level} width={blockSize}>
-            <title>{`${level} contributions`}</title>
+            <title>{`Level ${level} of ${maxLevel}`}</title>
             <rect
               className={LEVEL_FILL}
               data-level={level}

@@ -303,7 +303,7 @@
     pointer-events: none;
   }
 
-  /* A section that renders nothing (GitHub activity without a token)
+  /* A section that renders nothing (Activity, if both feeds are down)
      leaves its two rules touching; keep only the first. */
   .section-rule + .section-rule {
     display: none;

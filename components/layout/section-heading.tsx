@@ -35,15 +35,4 @@ export function SectionHeading({
   )
 }
 
-/** Small uppercase-adjacent label used above page titles. */
-export function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="screen-line-bottom relative w-full px-4 py-1">
-      <p className="text-xl font-medium text-neutral-400 sm:text-2xl dark:text-neutral-500">
-        {children}
-      </p>
-    </div>
-  )
-}
-
 export default SectionHeading

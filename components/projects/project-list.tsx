@@ -30,8 +30,7 @@ export function ProjectList() {
   return (
     <main>
       <PageHeader
-        eyebrow="Projects"
-        title="Everything I've shipped"
+        title="Projects"
         action={
           <div className="border-input focus-within:border-ring focus-within:ring-ring/50 relative flex h-9 w-44 items-center rounded-lg border transition-[border-color,box-shadow] focus-within:ring-[3px] sm:w-64">
             <Search
